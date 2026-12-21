@@ -4,7 +4,7 @@
 #include <cstring>
 #include <vector>
 
-namespace orion {
+namespace osiris {
 
 namespace {
 
@@ -26,7 +26,7 @@ bool FgDevice::open(const Options &options, std::string &why) {
     if (VK_VERSION_MINOR(loader) < 1) { why = "the phone's Vulkan loader is older than 1.1"; return false; }
 
     VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
-    app.pApplicationName = "Orion frame generation";
+    app.pApplicationName = "Osiris frame generation";
     app.apiVersion = VK_VERSION_MINOR(loader) >= 3 ? VK_API_VERSION_1_3 : loader;
     VkInstanceCreateInfo instanceInfo{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
     instanceInfo.pApplicationInfo = &app;
@@ -198,4 +198,4 @@ void FgDevice::close() {
     getSemaphoreFd = nullptr;
 }
 
-}  // namespace orion
+}  // namespace osiris

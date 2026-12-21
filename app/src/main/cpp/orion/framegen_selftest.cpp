@@ -346,7 +346,7 @@ void runVariant(bool wantSync2, std::string &out) {
     vkEndCommandBuffer(cmd);
     submit();
 
-    // the two engines as the app builds them, then Orion FG's cost tiers of the economy engine (zerofg.h DfOption) in float and, where the GPU has
+    // the two engines as the app builds them, then Osiris FG's cost tiers of the economy engine (zerofg.h DfOption) in float and, where the GPU has
     // shaderFloat16, in half precision: per-pass GPU times and the picture's score for each
     struct Run { zerofg::Mode mode; const char *name; uint32_t df; bool half; };
     std::vector<Run> runs = {{zerofg::Mode::kReallyZero, "ReallyZero (economy)", 0, false}, {zerofg::Mode::kZero, "Zero (quality)", 0, false}};
@@ -530,7 +530,7 @@ void runVariant(bool wantSync2, std::string &out) {
 }  // namespace
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_orion_emu_debug_AccelProbe_selfTest(JNIEnv *env, jclass) {
+Java_com_osiris_emu_debug_AccelProbe_selfTest(JNIEnv *env, jclass) {
     std::string out;
     say(out, "== Frame generation self-test: two frames that move %d,%d pixels, engine asked for the middle", kShiftX, kShiftY);
     runVariant(true, out);

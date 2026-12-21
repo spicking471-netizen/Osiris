@@ -197,7 +197,7 @@ void vulkan(std::string &out) {
 
 struct Nn {
     void *handle = nullptr;
-    // declared here, by hand: the header offers some of these only from Android 10, and Orion starts at 9
+    // declared here, by hand: the header offers some of these only from Android 10, and Osiris starts at 9
     int (*ANeuralNetworksModel_create)(ANeuralNetworksModel **) = nullptr;
     void (*ANeuralNetworksModel_free)(ANeuralNetworksModel *) = nullptr;
     int (*ANeuralNetworksModel_addOperand)(ANeuralNetworksModel *, const ANeuralNetworksOperandType *) = nullptr;
@@ -378,7 +378,7 @@ void benchmark(std::string &out) {
 }  // namespace
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_orion_emu_debug_AccelProbe_run(JNIEnv *env, jclass) {
+Java_com_osiris_emu_debug_AccelProbe_run(JNIEnv *env, jclass) {
     std::string out;
     line(out, "Phone: %s %s  (%s)  SoC %s %s  Android %s (API %s)", property("ro.product.manufacturer").c_str(), property("ro.product.model").c_str(),
          property("ro.hardware").c_str(), property("ro.soc.manufacturer").c_str(), property("ro.soc.model").c_str(),

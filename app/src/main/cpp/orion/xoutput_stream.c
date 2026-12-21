@@ -7,7 +7,7 @@
 #include <unistd.h>
 
 #include "socket_utils.h"
-#include "orion.h"
+#include "osiris.h"
 
 typedef struct XOutputStream {
     int fd;
@@ -119,26 +119,26 @@ done:
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_nativeAllocate(JNIEnv *env, jobject obj, jint fd,
+Java_com_osiris_emu_xconnector_XOutputStream_nativeAllocate(JNIEnv *env, jobject obj, jint fd,
                                                           jint initialCapacity) {
     XOutputStream* outputStream = XOutputStream_allocate(fd, initialCapacity);
     return (jlong)outputStream;
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_setAncillaryFd(JNIEnv *env, jclass obj, jlong nativePtr, jint ancillaryFd) {
+Java_com_osiris_emu_xconnector_XOutputStream_setAncillaryFd(JNIEnv *env, jclass obj, jlong nativePtr, jint ancillaryFd) {
     ((XOutputStream*)nativePtr)->ancillaryFd = ancillaryFd;
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writeByte(JNIEnv *env, jclass obj, jlong nativePtr, jbyte value) {
+Java_com_osiris_emu_xconnector_XOutputStream_writeByte(JNIEnv *env, jclass obj, jlong nativePtr, jbyte value) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     ensureSpaceIsAvailable(outputStream, 1);
     *(jbyte*)(outputStream->buffer.data + outputStream->buffer.position++) = value;
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writeShort(JNIEnv *env, jclass obj, jlong nativePtr, jshort value) {
+Java_com_osiris_emu_xconnector_XOutputStream_writeShort(JNIEnv *env, jclass obj, jlong nativePtr, jshort value) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     ensureSpaceIsAvailable(outputStream, 2);
     *(jshort*)(outputStream->buffer.data + outputStream->buffer.position) = value;
@@ -146,7 +146,7 @@ Java_com_orion_emu_xconnector_XOutputStream_writeShort(JNIEnv *env, jclass obj, 
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writeInt(JNIEnv *env, jclass obj, jlong nativePtr, jint value) {
+Java_com_osiris_emu_xconnector_XOutputStream_writeInt(JNIEnv *env, jclass obj, jlong nativePtr, jint value) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     ensureSpaceIsAvailable(outputStream, 4);
     *(jint*)(outputStream->buffer.data + outputStream->buffer.position) = value;
@@ -154,7 +154,7 @@ Java_com_orion_emu_xconnector_XOutputStream_writeInt(JNIEnv *env, jclass obj, jl
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writeLong(JNIEnv *env, jclass obj, jlong nativePtr, jlong value) {
+Java_com_osiris_emu_xconnector_XOutputStream_writeLong(JNIEnv *env, jclass obj, jlong nativePtr, jlong value) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     ensureSpaceIsAvailable(outputStream, 8);
     *(jlong*)(outputStream->buffer.data + outputStream->buffer.position) = value;
@@ -162,7 +162,7 @@ Java_com_orion_emu_xconnector_XOutputStream_writeLong(JNIEnv *env, jclass obj, j
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writePad(JNIEnv *env, jclass obj, jlong nativePtr, jint length) {
+Java_com_osiris_emu_xconnector_XOutputStream_writePad(JNIEnv *env, jclass obj, jlong nativePtr, jint length) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     ensureSpaceIsAvailable(outputStream, length);
     memset(outputStream->buffer.data + outputStream->buffer.position, 0, length);
@@ -170,7 +170,7 @@ Java_com_orion_emu_xconnector_XOutputStream_writePad(JNIEnv *env, jclass obj, jl
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writeAt(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xconnector_XOutputStream_writeAt(JNIEnv *env, jclass obj,
                                                    jlong nativePtr, jint position, jbyteArray data) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     jbyte* dataPtr = (*env)->GetByteArrayElements(env, data, 0);
@@ -180,7 +180,7 @@ Java_com_orion_emu_xconnector_XOutputStream_writeAt(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_writeByteBuffer(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xconnector_XOutputStream_writeByteBuffer(JNIEnv *env, jclass obj,
                                                            jlong nativePtr, jobject data,
                                                            jint offset, jint length) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
@@ -191,17 +191,17 @@ Java_com_orion_emu_xconnector_XOutputStream_writeByteBuffer(JNIEnv *env, jclass 
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_sendData(JNIEnv *env, jclass obj, jlong nativePtr) {
+Java_com_osiris_emu_xconnector_XOutputStream_sendData(JNIEnv *env, jclass obj, jlong nativePtr) {
     return XOutputStream_send((XOutputStream*)nativePtr);
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_destroy(JNIEnv *env, jclass obj, jlong nativePtr) {
+Java_com_osiris_emu_xconnector_XOutputStream_destroy(JNIEnv *env, jclass obj, jlong nativePtr) {
     XOutputStream_destroy((XOutputStream*)nativePtr);
 }
 
 JNIEXPORT jint JNICALL
-Java_com_orion_emu_xconnector_XOutputStream_length(JNIEnv *env, jclass obj, jlong nativePtr) {
+Java_com_osiris_emu_xconnector_XOutputStream_length(JNIEnv *env, jclass obj, jlong nativePtr) {
     XOutputStream* outputStream = (XOutputStream*)nativePtr;
     return outputStream->buffer.position;
 }

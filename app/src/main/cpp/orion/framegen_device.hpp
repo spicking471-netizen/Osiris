@@ -12,7 +12,7 @@
 #include <zerofg/zerofg.h>
 #include <string>
 
-namespace orion {
+namespace osiris {
 
 struct FgDevice {
     struct Options {
@@ -52,4 +52,4 @@ struct FgDevice {
     ~FgDevice() { close(); }
 };
 
-}  // namespace orion
+}  // namespace osiris

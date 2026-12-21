@@ -98,7 +98,7 @@ void send_vibration(int strong, int weak, uint16_t duration_ms, uint16_t slot) {
   struct sockaddr_un addr;
   memset(&addr, 0, sizeof(addr));
   addr.sun_family = AF_UNIX;
-  const char *name = "orion_vibration";
+  const char *name = "osiris_vibration";
   memcpy(addr.sun_path + 1, name, strlen(name));
   socklen_t addrlen = offsetof(struct sockaddr_un, sun_path) + 1 + strlen(name);
 

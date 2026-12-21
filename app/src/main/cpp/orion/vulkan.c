@@ -41,7 +41,7 @@ static char *get_native_library_dir(JNIEnv *env, jobject context) {
     char *native_libdir = NULL;
 
     if (context != NULL) {
-        jclass class_ = (*env)->FindClass(env, "com/orion/emu/core/AppUtils");
+        jclass class_ = (*env)->FindClass(env, "com/osiris/emu/core/AppUtils");
         jmethodID getNativeLibraryDir = class_ ? (*env)->GetStaticMethodID(env, class_, "getNativeLibDir",
                                                                "(Landroid/content/Context;)Ljava/lang/String;") : NULL;
         jstring nativeLibDir = getNativeLibraryDir ? (jstring)(*env)->CallStaticObjectMethod(env, class_,
@@ -94,7 +94,7 @@ static char *get_library_name(JNIEnv *env, jobject context, const char *driver_n
     char *library_name = NULL;
     if (context == NULL || driver_name == NULL) return NULL;
 
-    jclass adrenotoolsManager = (*env)->FindClass(env, "com/orion/emu/contents/AdrenotoolsManager");
+    jclass adrenotoolsManager = (*env)->FindClass(env, "com/osiris/emu/contents/AdrenotoolsManager");
     jmethodID constructor = adrenotoolsManager ? (*env)->GetMethodID(env, adrenotoolsManager, "<init>", "(Landroid/content/Context;)V") : NULL;
     jobject adrenotoolsManagerObj = constructor ? (*env)->NewObject(env, adrenotoolsManager, constructor, context) : NULL;
     jmethodID getLibraryName = adrenotoolsManagerObj ? (*env)->GetMethodID(env, adrenotoolsManager, "getLibraryName", "(Ljava/lang/String;)Ljava/lang/String;") : NULL;
@@ -185,9 +185,9 @@ static VkResult create_probe(VkProbe *probe, int is_system, jstring driverName, 
 
     VkApplicationInfo app_info = {};
     app_info.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
-    app_info.pApplicationName = "Orion";
+    app_info.pApplicationName = "Osiris";
     app_info.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
-    app_info.pEngineName = "Orion";
+    app_info.pEngineName = "Osiris";
     app_info.engineVersion = VK_MAKE_VERSION(1, 0, 0);
     if (apiLevel > 32)
         app_info.apiVersion = VK_API_VERSION_1_0;
@@ -261,7 +261,7 @@ static int ensure_system_probed(JNIEnv *env, jobject context) {
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_orion_emu_core_GPUInformation_getVulkanVersion(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
+Java_com_osiris_emu_core_GPUInformation_getVulkanVersion(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
     pthread_mutex_lock(&g_vulkan_mutex);
     if (is_system_driver(env, driverName)) {
         const char *out = ensure_system_probed(env, context) ? g_system_version : "Unknown";
@@ -293,7 +293,7 @@ Java_com_orion_emu_core_GPUInformation_getVulkanVersion(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT jint JNICALL
-Java_com_orion_emu_core_GPUInformation_getVendorID(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
+Java_com_osiris_emu_core_GPUInformation_getVendorID(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
     pthread_mutex_lock(&g_vulkan_mutex);
     if (is_system_driver(env, driverName)) {
         jint vendor = ensure_system_probed(env, context) ? (jint)g_system_props.vendorID : 0;
@@ -318,7 +318,7 @@ Java_com_orion_emu_core_GPUInformation_getVendorID(JNIEnv *env, jclass obj, jstr
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_orion_emu_core_GPUInformation_getRenderer(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
+Java_com_osiris_emu_core_GPUInformation_getRenderer(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
     pthread_mutex_lock(&g_vulkan_mutex);
     if (is_system_driver(env, driverName)) {
         const char *out = ensure_system_probed(env, context) ? g_system_props.deviceName : "Unknown";
@@ -346,7 +346,7 @@ Java_com_orion_emu_core_GPUInformation_getRenderer(JNIEnv *env, jclass obj, jstr
 }
 
 JNIEXPORT jobjectArray JNICALL
-Java_com_orion_emu_core_GPUInformation_enumerateExtensions(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
+Java_com_osiris_emu_core_GPUInformation_enumerateExtensions(JNIEnv *env, jclass obj, jstring driverName, jobject context) {
     pthread_mutex_lock(&g_vulkan_mutex);
     int isSys = is_system_driver(env, driverName);
     VkProbe customProbe;

@@ -156,14 +156,14 @@ Reader *openReader() {
 extern "C" {
 
 JNIEXPORT jlong JNICALL
-Java_com_orion_emu_hud_MaliGpuCounters_nativeOpen(JNIEnv *, jclass) {
+Java_com_osiris_emu_hud_MaliGpuCounters_nativeOpen(JNIEnv *, jclass) {
     return reinterpret_cast<jlong>(openReader());
 }
 
 // out[0] = usage percent (or -1 until two samples exist), out[1] = clock in MHz (or -1 if not trustworthy),
 // out[2] = the highest clock in MHz.
 JNIEXPORT jboolean JNICALL
-Java_com_orion_emu_hud_MaliGpuCounters_nativeSample(JNIEnv *env, jclass, jlong handle, jintArray out) {
+Java_com_osiris_emu_hud_MaliGpuCounters_nativeSample(JNIEnv *env, jclass, jlong handle, jintArray out) {
     Reader *r = reinterpret_cast<Reader *>(handle);
     if (!r || env->GetArrayLength(out) < 3) return JNI_FALSE;
 
@@ -193,7 +193,7 @@ Java_com_orion_emu_hud_MaliGpuCounters_nativeSample(JNIEnv *env, jclass, jlong h
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_hud_MaliGpuCounters_nativeClose(JNIEnv *, jclass, jlong handle) {
+Java_com_osiris_emu_hud_MaliGpuCounters_nativeClose(JNIEnv *, jclass, jlong handle) {
     closeReader(reinterpret_cast<Reader *>(handle));
 }
 

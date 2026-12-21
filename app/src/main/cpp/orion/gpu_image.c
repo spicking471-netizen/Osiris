@@ -36,7 +36,7 @@ AHardwareBuffer* createHardwareBuffer(int width, int height, int format) {
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_orion_emu_renderer_GPUImage_createHardwareBuffer(JNIEnv *env, jclass obj, jshort width, jshort height, jint format) {
+Java_com_osiris_emu_renderer_GPUImage_createHardwareBuffer(JNIEnv *env, jclass obj, jshort width, jshort height, jint format) {
     AHardwareBuffer *buffer = createHardwareBuffer(width, height, format);
     if (!buffer) {
         printf("Failed to create hardware buffer\n");
@@ -68,7 +68,7 @@ Java_com_orion_emu_renderer_GPUImage_createHardwareBuffer(JNIEnv *env, jclass ob
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_renderer_GPUImage_destroyHardwareBuffer(JNIEnv *env, jclass obj, jlong hardwareBufferPtr) {
+Java_com_osiris_emu_renderer_GPUImage_destroyHardwareBuffer(JNIEnv *env, jclass obj, jlong hardwareBufferPtr) {
     AHardwareBuffer* hardwareBuffer = (AHardwareBuffer*)hardwareBufferPtr;
     if (hardwareBuffer) {
         cpuMapUnregister(hardwareBuffer);
@@ -77,7 +77,7 @@ Java_com_orion_emu_renderer_GPUImage_destroyHardwareBuffer(JNIEnv *env, jclass o
 }
 
 JNIEXPORT jobject JNICALL
-Java_com_orion_emu_renderer_GPUImage_lockHardwareBuffer(JNIEnv *env, jclass obj, jlong hardwareBufferPtr) {
+Java_com_osiris_emu_renderer_GPUImage_lockHardwareBuffer(JNIEnv *env, jclass obj, jlong hardwareBufferPtr) {
     AHardwareBuffer* hardwareBuffer = (AHardwareBuffer*)hardwareBufferPtr;
     if (!hardwareBuffer) {
         printf("Invalid AHardwareBuffer pointer\n");
@@ -104,14 +104,14 @@ Java_com_orion_emu_renderer_GPUImage_lockHardwareBuffer(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT jobject JNICALL
-Java_com_orion_emu_renderer_GPUImage_unlockHardwareBuffer(JNIEnv *env, jclass obj, jlong hardwareBufferPtr) {
+Java_com_osiris_emu_renderer_GPUImage_unlockHardwareBuffer(JNIEnv *env, jclass obj, jlong hardwareBufferPtr) {
     AHardwareBuffer* hardwareBuffer = (AHardwareBuffer*)hardwareBufferPtr;
     if (hardwareBuffer)
         cpuUnlock(hardwareBuffer);
 }
 
 JNIEXPORT jlong JNICALL
-Java_com_orion_emu_renderer_GPUImage_nativeHardwareBufferFromSocket(JNIEnv *env, jclass obj, jint fd) {
+Java_com_osiris_emu_renderer_GPUImage_nativeHardwareBufferFromSocket(JNIEnv *env, jclass obj, jint fd) {
     AHardwareBuffer *ahb;
     uint8_t buf = 1;
     

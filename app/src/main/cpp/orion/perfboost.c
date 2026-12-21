@@ -48,7 +48,7 @@ static void stop_locked(void) {
 
 // An empty array stops the spinners; otherwise one spinner per listed CPU replaces the current set.
 JNIEXPORT void JNICALL
-Java_com_orion_emu_core_PerformanceBooster_nativeSetSpinners(JNIEnv *env, jclass clazz, jintArray cpus) {
+Java_com_osiris_emu_core_PerformanceBooster_nativeSetSpinners(JNIEnv *env, jclass clazz, jintArray cpus) {
     pthread_mutex_lock(&lock);
     stop_locked();
 

@@ -212,21 +212,21 @@ int readerOpen(Reader **out) {
 }  // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_orion_emu_hud_KgslBusy_nativeOpen(JNIEnv *, jclass) {
+Java_com_osiris_emu_hud_KgslBusy_nativeOpen(JNIEnv *, jclass) {
     Reader *r = nullptr;
     int e = readerOpen(&r);
     if (e) {
-        __android_log_print(ANDROID_LOG_INFO, "OrionKgsl", "GPU busy reader not available (%d)", e);
+        __android_log_print(ANDROID_LOG_INFO, "OsirisKgsl", "GPU busy reader not available (%d)", e);
         return 0;
     }
-    __android_log_print(ANDROID_LOG_INFO, "OrionKgsl", "GPU busy reader open, %s mode, %zu bytes", r->mode == RINGBUFFER ? "ringbuffer" : "context", r->bytes);
+    __android_log_print(ANDROID_LOG_INFO, "OsirisKgsl", "GPU busy reader open, %s mode, %zu bytes", r->mode == RINGBUFFER ? "ringbuffer" : "context", r->bytes);
     readerRun(r, true);
     return reinterpret_cast<jlong>(r);
 }
 
 // busy samples, all samples, and how often a start stamp moved, since the reader opened
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_orion_emu_hud_KgslBusy_nativeRead(JNIEnv *env, jclass, jlong handle, jlongArray out) {
+Java_com_osiris_emu_hud_KgslBusy_nativeRead(JNIEnv *env, jclass, jlong handle, jlongArray out) {
     if (!handle || !out || env->GetArrayLength(out) < 3) return JNI_FALSE;
     Reader *r = reinterpret_cast<Reader *>(handle);
     jlong v[3] = {static_cast<jlong>(r->busy.load()), static_cast<jlong>(r->samples.load()), static_cast<jlong>(r->moves.load())};
@@ -235,6 +235,6 @@ Java_com_orion_emu_hud_KgslBusy_nativeRead(JNIEnv *env, jclass, jlong handle, jl
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_hud_KgslBusy_nativeClose(JNIEnv *, jclass, jlong handle) {
+Java_com_osiris_emu_hud_KgslBusy_nativeClose(JNIEnv *, jclass, jlong handle) {
     readerClose(reinterpret_cast<Reader *>(handle));
 }

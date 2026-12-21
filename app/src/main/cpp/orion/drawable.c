@@ -77,7 +77,7 @@ static int setPixelOp(int srcColor, int dstColor, enum GCFunction gcFunction) {
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_drawBitmap(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xserver_Drawable_drawBitmap(JNIEnv *env, jclass obj,
                                                    jshort width, jshort height, 
                                                    jobject srcData, jshort dstStride,
                                                    jlong dstData) 
@@ -111,7 +111,7 @@ Java_com_orion_emu_xserver_Drawable_drawBitmap(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_copyArea1(JNIEnv *env, jclass obj, jshort srcX,
+Java_com_osiris_emu_xserver_Drawable_copyArea1(JNIEnv *env, jclass obj, jshort srcX,
                                                   jshort srcY, jshort dstX, jshort dstY,
                                                   jshort width, jshort height, 
                                                   jshort srcStride, jshort dstStride, 
@@ -142,7 +142,7 @@ Java_com_orion_emu_xserver_Drawable_copyArea1(JNIEnv *env, jclass obj, jshort sr
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_copyArea2(JNIEnv *env, jclass obj, jshort srcX,
+Java_com_osiris_emu_xserver_Drawable_copyArea2(JNIEnv *env, jclass obj, jshort srcX,
                                                   jshort srcY, jshort dstX, jshort dstY,
                                                   jshort width, jshort height, jshort srcStride,
                                                   jshort dstStride, jlong srcData,
@@ -173,7 +173,7 @@ Java_com_orion_emu_xserver_Drawable_copyArea2(JNIEnv *env, jclass obj, jshort sr
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_copyArea3(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xserver_Drawable_copyArea3(JNIEnv *env, jclass obj,
                                                   jshort srcX, jshort srcY, 
                                                   jshort dstX, jshort dstY,
                                                   jshort width, jshort height, jshort srcStride,
@@ -211,7 +211,7 @@ Java_com_orion_emu_xserver_Drawable_copyArea3(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_copyAreaOp(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xserver_Drawable_copyAreaOp(JNIEnv *env, jclass obj,
                                                    jshort srcX, jshort srcY, 
                                                    jshort dstX, jshort dstY,
                                                    jshort width, jshort height, jshort srcStride,
@@ -259,7 +259,7 @@ Java_com_orion_emu_xserver_Drawable_copyAreaOp(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_fillRect(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xserver_Drawable_fillRect(JNIEnv *env, jclass obj,
                                                  jshort x, jshort y,
                                                  jshort width, jshort height, 
                                                  jint color, jshort stride,
@@ -302,7 +302,7 @@ Java_com_orion_emu_xserver_Drawable_fillRect(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_drawLine(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xserver_Drawable_drawLine(JNIEnv *env, jclass obj,
                                                  jshort x0, jshort y0,
                                                  jshort x1, jshort y1, 
                                                  jint color, jshort lineWidth,
@@ -366,7 +366,7 @@ Java_com_orion_emu_xserver_Drawable_drawLine(JNIEnv *env, jclass obj,
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Drawable_drawAlphaMaskedBitmap(JNIEnv *env, jclass obj,
+Java_com_osiris_emu_xserver_Drawable_drawAlphaMaskedBitmap(JNIEnv *env, jclass obj,
                                                               jbyte foreRed, jbyte foreGreen,
                                                               jbyte foreBlue, jbyte backRed,
                                                               jbyte backGreen, jbyte backBlue,
@@ -429,7 +429,7 @@ Java_com_orion_emu_xserver_Drawable_drawAlphaMaskedBitmap(JNIEnv *env, jclass ob
 }
 
 JNIEXPORT void JNICALL
-Java_com_orion_emu_xserver_Pixmap_toBitmap(JNIEnv *env, jclass obj, 
+Java_com_osiris_emu_xserver_Pixmap_toBitmap(JNIEnv *env, jclass obj, 
                                                jshort colorStride, long colorData,
                                                jshort maskStride, long maskData, 
                                                jobject bitmap) 
