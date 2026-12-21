@@ -1,4 +1,4 @@
-package com.orion.emu.debug
+package com.osiris.emu.debug
 
 import android.app.Activity
 import android.content.BroadcastReceiver
@@ -11,17 +11,17 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
-import com.orion.emu.core.DisplayConfig
-import com.orion.emu.widget.XServerView
-import com.orion.emu.xserver.ScreenInfo
-import com.orion.emu.xserver.XServer
+import com.osiris.emu.core.DisplayConfig
+import com.osiris.emu.widget.XServerView
+import com.osiris.emu.xserver.ScreenInfo
+import com.osiris.emu.xserver.XServer
 
 /**
- * A made-up game for Orion FG on a phone: the real renderer and the real frame generation path, fed by the renderer's test source instead of a
+ * A made-up game for Osiris FG on a phone: the real renderer and the real frame generation path, fed by the renderer's test source instead of a
  * Wine game, so the scene's weight, its frame rate and the phone's other load are set from adb. Debug builds only.
  *
- *   adb shell am start -n com.orion.emu.lab/com.orion.emu.debug.FgBenchActivity --ei fps 30 --ei gpu 40 --es fg 1:0:4:60:0
- *   adb shell am broadcast -a com.orion.emu.BENCH --ei fps 60 --ei gpu 0 --ei cpu_threads 4 --ei cpu_pct 70 --es fg 0:0:2:60:0
+ *   adb shell am start -n com.osiris.emu.lab/com.osiris.emu.debug.FgBenchActivity --ei fps 30 --ei gpu 40 --es fg 1:0:4:60:0
+ *   adb shell am broadcast -a com.osiris.emu.BENCH --ei fps 60 --ei gpu 0 --ei cpu_threads 4 --ei cpu_pct 70 --es fg 0:0:2:60:0
  *
  * extras: fps (game frames a second at most, 0 stops it), pattern (0..3 simple squares, 4 the scene), gpu (extra pixel work, 0 is light; one unit is about
  * 0.65 ms of a Mali-G615 MC2 at 720p), cpu_threads, cpu_pct (how much of each 10 ms they are busy), fg ("enabled:mode:multiplier:target:quality",
@@ -71,7 +71,7 @@ class FgBenchActivity : Activity() {
         receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) = apply(intent)
         }
-        registerReceiver(receiver, IntentFilter("com.orion.emu.BENCH"))
+        registerReceiver(receiver, IntentFilter("com.osiris.emu.BENCH"))
     }
 
     private fun apply(i: Intent) {

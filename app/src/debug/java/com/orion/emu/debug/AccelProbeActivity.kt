@@ -1,4 +1,4 @@
-package com.orion.emu.debug
+package com.osiris.emu.debug
 
 import android.app.Activity
 import android.graphics.Typeface
