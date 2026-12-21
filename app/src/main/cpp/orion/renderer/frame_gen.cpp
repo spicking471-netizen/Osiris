@@ -43,7 +43,7 @@ void FrameGen::fail(const char *why) {
 }
 
 bool FrameGen::openVulkan() {
-    orion::FgDevice::Options options;
+    osiris::FgDevice::Options options;
     options.external = true;
     std::string why;
     if (!device.open(options, why)) { fail(why.c_str()); return false; }
@@ -110,7 +110,7 @@ void FrameGen::openCache() {
     if (!strchr(name, '.')) return;                       // not a package name (a test program)
     std::string dir = std::string("/data/data/") + name + "/cache";
     mkdir(dir.c_str(), 0700);
-    dir += "/orion-fg";
+    dir += "/osiris-fg";
     mkdir(dir.c_str(), 0700);
     cachePath = dir + "/pipelines.bin";
     std::vector<char> data;

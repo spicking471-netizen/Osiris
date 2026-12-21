@@ -102,21 +102,21 @@ class JNICache {
         void init (JavaVM *vm, JNIEnv *env) {
             this->vm = vm;
             
-            jclass xServerClass = env->FindClass("com/orion/emu/xserver/XServer");
-            jclass windowClass = env->FindClass("com/orion/emu/xserver/Window");
-            jclass windowAttributesClass = env->FindClass("com/orion/emu/xserver/WindowAttributes");
-            jclass windowManagerClass = env->FindClass("com/orion/emu/xserver/WindowManager");
-            jclass inputDeviceManagerClass = env->FindClass("com/orion/emu/xserver/InputDeviceManager");
-            jclass drawableClass = env->FindClass("com/orion/emu/xserver/Drawable");
-            jclass cursorClass = env->FindClass("com/orion/emu/xserver/Cursor");
-            jclass gpuImageClass = env->FindClass("com/orion/emu/renderer/GPUImage");
-            jclass xserverDisplayActivityClass = env->FindClass("com/orion/emu/XServerDisplayActivity");
+            jclass xServerClass = env->FindClass("com/osiris/emu/xserver/XServer");
+            jclass windowClass = env->FindClass("com/osiris/emu/xserver/Window");
+            jclass windowAttributesClass = env->FindClass("com/osiris/emu/xserver/WindowAttributes");
+            jclass windowManagerClass = env->FindClass("com/osiris/emu/xserver/WindowManager");
+            jclass inputDeviceManagerClass = env->FindClass("com/osiris/emu/xserver/InputDeviceManager");
+            jclass drawableClass = env->FindClass("com/osiris/emu/xserver/Drawable");
+            jclass cursorClass = env->FindClass("com/osiris/emu/xserver/Cursor");
+            jclass gpuImageClass = env->FindClass("com/osiris/emu/renderer/GPUImage");
+            jclass xserverDisplayActivityClass = env->FindClass("com/osiris/emu/XServerDisplayActivity");
             
-            LOAD_FIELD_ID(inputDeviceManager, env, xServerClass, "inputDeviceManager", "Lcom/orion/emu/xserver/InputDeviceManager;");
-            LOAD_METHOD_ID(getPointWindow, env, inputDeviceManagerClass, "getPointWindow", "()Lcom/orion/emu/xserver/Window;");
+            LOAD_FIELD_ID(inputDeviceManager, env, xServerClass, "inputDeviceManager", "Lcom/osiris/emu/xserver/InputDeviceManager;");
+            LOAD_METHOD_ID(getPointWindow, env, inputDeviceManagerClass, "getPointWindow", "()Lcom/osiris/emu/xserver/Window;");
             
-            LOAD_FIELD_ID(windowManager, env, xServerClass, "windowManager", "Lcom/orion/emu/xserver/WindowManager;");
-            LOAD_FIELD_ID(rootWindow, env, windowManagerClass, "rootWindow", "Lcom/orion/emu/xserver/Window;");
+            LOAD_FIELD_ID(windowManager, env, xServerClass, "windowManager", "Lcom/osiris/emu/xserver/WindowManager;");
+            LOAD_FIELD_ID(rootWindow, env, windowManagerClass, "rootWindow", "Lcom/osiris/emu/xserver/Window;");
             
             LOAD_METHOD_ID(windowGetHeight, env, windowClass, "getHeight", "()S");
             LOAD_METHOD_ID(windowGetWidth, env, windowClass, "getWidth", "()S");
@@ -125,20 +125,20 @@ class JNICache {
             LOAD_METHOD_ID(windowGetClassName, env, windowClass, "getClassName", "()Ljava/lang/String;");
             LOAD_METHOD_ID(windowIsInputOutput, env, windowClass, "isInputOutput", "()Z");
             LOAD_METHOD_ID(windowAttributesIsEnabled, env, windowAttributesClass, "isEnabled", "()Z");
-            LOAD_METHOD_ID(windowGetContent, env, windowClass, "getContent", "()Lcom/orion/emu/xserver/Drawable;");
+            LOAD_METHOD_ID(windowGetContent, env, windowClass, "getContent", "()Lcom/osiris/emu/xserver/Drawable;");
             LOAD_FIELD_ID(windowID, env, windowClass, "id", "I");
-            LOAD_FIELD_ID(windowAttributes, env, windowClass, "attributes", "Lcom/orion/emu/xserver/WindowAttributes;");
+            LOAD_FIELD_ID(windowAttributes, env, windowClass, "attributes", "Lcom/osiris/emu/xserver/WindowAttributes;");
             
             LOAD_FIELD_ID(drawableID, env, drawableClass, "id", "I");
             LOAD_FIELD_ID(drawableWidth, env, drawableClass, "width", "S");
             LOAD_FIELD_ID(drawableHeight, env, drawableClass, "height", "S");
-            LOAD_METHOD_ID(drawableGetGPUImage, env, drawableClass, "getGPUImage", "()Lcom/orion/emu/renderer/GPUImage;");
+            LOAD_METHOD_ID(drawableGetGPUImage, env, drawableClass, "getGPUImage", "()Lcom/osiris/emu/renderer/GPUImage;");
             
             LOAD_METHOD_ID(cursorIsVisible, env, cursorClass, "isVisible", "()Z");
             LOAD_FIELD_ID(cursorID, env, cursorClass, "id", "I");
             LOAD_FIELD_ID(cursorHotspotX, env, cursorClass, "hotSpotX", "I");
             LOAD_FIELD_ID(cursorHotspotY, env, cursorClass, "hotSpotY", "I");
-            LOAD_FIELD_ID(cursorImage, env, cursorClass, "cursorImage", "Lcom/orion/emu/xserver/Drawable;");
+            LOAD_FIELD_ID(cursorImage, env, cursorClass, "cursorImage", "Lcom/osiris/emu/xserver/Drawable;");
             
             LOAD_METHOD_ID(gpuImageGetStride, env, gpuImageClass, "getStride", "()S");
             LOAD_METHOD_ID(gpuImageGetAHB, env, gpuImageClass, "getAHB", "()J");

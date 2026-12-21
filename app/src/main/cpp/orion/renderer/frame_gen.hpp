@@ -85,7 +85,7 @@ class FrameGen {
             float ms = 0;
         };
 
-        orion::FgDevice device;
+        osiris::FgDevice device;
         EGLDisplay display = EGL_NO_DISPLAY;
         bool broken = false;
         bool vulkanReady = false;

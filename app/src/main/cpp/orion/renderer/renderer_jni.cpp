@@ -22,7 +22,7 @@ extern "C" jint JNI_OnLoad(JavaVM* vm, void*) {
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeInit(JNIEnv *env, jobject thiz, jobject context, jobject xServer) {
+Java_com_osiris_emu_widget_XServerView_nativeInit(JNIEnv *env, jobject thiz, jobject context, jobject xServer) {
     windowManager.clear();
 
     jobject windowManagerObj = env->GetObjectField(xServer, cache.windowManager);
@@ -163,7 +163,7 @@ Java_com_orion_emu_widget_XServerView_nativeInit(JNIEnv *env, jobject thiz, jobj
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeCreateWindow(JNIEnv *env, jobject thiz, jobject windowObj, jint parentId) {
+Java_com_osiris_emu_widget_XServerView_nativeCreateWindow(JNIEnv *env, jobject thiz, jobject windowObj, jint parentId) {
     auto window = std::make_shared<struct Window>();
     window->id = env->GetIntField(windowObj, cache.windowID);
     window->width = env->CallShortMethod(windowObj, cache.windowGetWidth);
@@ -220,7 +220,7 @@ Java_com_orion_emu_widget_XServerView_nativeCreateWindow(JNIEnv *env, jobject th
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeMapWindow(JNIEnv *env, jobject thiz, jint id) {
+Java_com_osiris_emu_widget_XServerView_nativeMapWindow(JNIEnv *env, jobject thiz, jint id) {
     auto window = windowManager.getWindow(id);
     if (!window) 
         return;
@@ -235,7 +235,7 @@ Java_com_orion_emu_widget_XServerView_nativeMapWindow(JNIEnv *env, jobject thiz,
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeUnmapWindow(JNIEnv *env, jobject thiz, jint id) {
+Java_com_osiris_emu_widget_XServerView_nativeUnmapWindow(JNIEnv *env, jobject thiz, jint id) {
     auto window = windowManager.getWindow(id);
     if (!window) 
         return;
@@ -282,7 +282,7 @@ static void destroyWindowResourcesOnRenderThread(Window *window) {
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeDestroyWindow(JNIEnv *env, jobject thiz, jint id) {
+Java_com_osiris_emu_widget_XServerView_nativeDestroyWindow(JNIEnv *env, jobject thiz, jint id) {
     auto window = windowManager.getWindow(id);
     if (!window)
         return;
@@ -300,7 +300,7 @@ Java_com_orion_emu_widget_XServerView_nativeDestroyWindow(JNIEnv *env, jobject t
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeCreateCursor(JNIEnv *env, jobject thiz, jobject cursorObj) {
+Java_com_osiris_emu_widget_XServerView_nativeCreateCursor(JNIEnv *env, jobject thiz, jobject cursorObj) {
     auto drawable = std::make_unique<struct Drawable>();
     jobject drawableObj = env->GetObjectField(cursorObj, cache.cursorImage);
     jobject gpuImageObj = env->CallObjectMethod(drawableObj, cache.drawableGetGPUImage);
@@ -331,7 +331,7 @@ Java_com_orion_emu_widget_XServerView_nativeCreateCursor(JNIEnv *env, jobject th
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeFreeCursor(JNIEnv *env, jobject thiz, jint id) {
+Java_com_osiris_emu_widget_XServerView_nativeFreeCursor(JNIEnv *env, jobject thiz, jint id) {
     auto cursor = cursorManager.getCursor(id);
     if (!cursor)
         return;
@@ -351,7 +351,7 @@ Java_com_orion_emu_widget_XServerView_nativeFreeCursor(JNIEnv *env, jobject thiz
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeBindCursor(JNIEnv *env, jobject thiz, jint windowId, jint cursorId, jboolean visible) {
+Java_com_osiris_emu_widget_XServerView_nativeBindCursor(JNIEnv *env, jobject thiz, jint windowId, jint cursorId, jboolean visible) {
     auto window = windowManager.getWindow(windowId);
     if (!window) 
         return;
@@ -373,7 +373,7 @@ Java_com_orion_emu_widget_XServerView_nativeBindCursor(JNIEnv *env, jobject thiz
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativePointerMove(JNIEnv *env, jclass obj, jint posX, jint posY) {
+Java_com_osiris_emu_widget_XServerView_nativePointerMove(JNIEnv *env, jclass obj, jint posX, jint posY) {
     cursorManager.pointer.posX = posX;
     cursorManager.pointer.posY = posY;
 
@@ -387,7 +387,7 @@ Java_com_orion_emu_widget_XServerView_nativePointerMove(JNIEnv *env, jclass obj,
 
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeChangeWindowZOrder(JNIEnv *env, jobject thiz, jint stackMode, jint id, jint siblingId) {
+Java_com_osiris_emu_widget_XServerView_nativeChangeWindowZOrder(JNIEnv *env, jobject thiz, jint stackMode, jint id, jint siblingId) {
     auto window = windowManager.getWindow(id);
     auto sibling = windowManager.getWindow(siblingId);
     
@@ -401,7 +401,7 @@ Java_com_orion_emu_widget_XServerView_nativeChangeWindowZOrder(JNIEnv *env, jobj
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeUpdateWindowGeometry(JNIEnv *env, jobject thiz, jint id, jint width, jint height, jint x, jint y, jboolean resized, jobject windowObj) {
+Java_com_osiris_emu_widget_XServerView_nativeUpdateWindowGeometry(JNIEnv *env, jobject thiz, jint id, jint width, jint height, jint x, jint y, jboolean resized, jobject windowObj) {
     auto window = windowManager.getWindow(id);
     if (!window)
         return;
@@ -438,7 +438,7 @@ Java_com_orion_emu_widget_XServerView_nativeUpdateWindowGeometry(JNIEnv *env, jo
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeUpdateWindowContent(JNIEnv *env, jclass obj, jint id) {
+Java_com_osiris_emu_widget_XServerView_nativeUpdateWindowContent(JNIEnv *env, jclass obj, jint id) {
     auto window = windowManager.getWindow(id);
     if (!window) 
         return;
@@ -450,7 +450,7 @@ Java_com_orion_emu_widget_XServerView_nativeUpdateWindowContent(JNIEnv *env, jcl
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeReparentWindow(JNIEnv *env, jobject thiz, jint id, jint parentId, jshort x, jshort y) {
+Java_com_osiris_emu_widget_XServerView_nativeReparentWindow(JNIEnv *env, jobject thiz, jint id, jint parentId, jshort x, jshort y) {
     auto window = windowManager.getWindow(id);
     auto parent = windowManager.getWindow(parentId);
     
@@ -469,19 +469,19 @@ Java_com_orion_emu_widget_XServerView_nativeReparentWindow(JNIEnv *env, jobject 
 
 
 extern "C" JNIEXPORT jint JNICALL
-Java_com_orion_emu_widget_XServerView_nativeFilterState(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeFilterState(JNIEnv *env, jobject thiz) {
     return renderer.drawnFilter.load();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeToggleFullscreen(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeToggleFullscreen(JNIEnv *env, jobject thiz) {
     renderer.toggleFullscreen = true;
     
     renderer.requestRenderer();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetScreenArea(JNIEnv *env, jobject thiz, jint x, jint y, jint width, jint height) {
+Java_com_osiris_emu_widget_XServerView_nativeSetScreenArea(JNIEnv *env, jobject thiz, jint x, jint y, jint width, jint height) {
     renderer.areaX = x;
     renderer.areaY = y;
     renderer.areaWidth = width;
@@ -491,25 +491,25 @@ Java_com_orion_emu_widget_XServerView_nativeSetScreenArea(JNIEnv *env, jobject t
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetCursorVisible(JNIEnv *env, jobject thiz, jboolean visible) {
+Java_com_osiris_emu_widget_XServerView_nativeSetCursorVisible(JNIEnv *env, jobject thiz, jboolean visible) {
     renderer.cursorVisible = visible;
     renderer.requestRenderer();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetScreenOffsetYRelativeToCursor(JNIEnv *env, jobject thiz, jboolean cond) {
+Java_com_osiris_emu_widget_XServerView_nativeSetScreenOffsetYRelativeToCursor(JNIEnv *env, jobject thiz, jboolean cond) {
     renderer.screenOffsetYRelativeToCursor = cond;
     renderer.requestRenderer();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetMagnifierZoom(JNIEnv *env, jobject thiz, float magnifierZoom) {
+Java_com_osiris_emu_widget_XServerView_nativeSetMagnifierZoom(JNIEnv *env, jobject thiz, float magnifierZoom) {
     renderer.magnifierZoom = magnifierZoom;
     renderer.requestRenderer();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetColorGrade(JNIEnv *env, jobject thiz, jfloatArray values) {
+Java_com_osiris_emu_widget_XServerView_nativeSetColorGrade(JNIEnv *env, jobject thiz, jfloatArray values) {
     if (values == nullptr || env->GetArrayLength(values) < 20) {
         renderer.setColorGrade(nullptr);
         return;
@@ -521,12 +521,12 @@ Java_com_orion_emu_widget_XServerView_nativeSetColorGrade(JNIEnv *env, jobject t
 
 // The touch controls, drawn by the app into a bitmap and shown over the picture by the renderer (see EGLRenderer::renderControls).
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetControlsBitmap(JNIEnv *env, jobject thiz, jobject bitmap) {
+Java_com_osiris_emu_widget_XServerView_nativeSetControlsBitmap(JNIEnv *env, jobject thiz, jobject bitmap) {
     renderer.setControlsBitmap(env, bitmap);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeUpdateControls(JNIEnv *env, jobject thiz, jintArray tiles, jint left, jint top, jint right, jint bottom) {
+Java_com_osiris_emu_widget_XServerView_nativeUpdateControls(JNIEnv *env, jobject thiz, jintArray tiles, jint left, jint top, jint right, jint bottom) {
     const jsize count = tiles != nullptr ? env->GetArrayLength(tiles) / 4 : 0;
     jint *places = tiles != nullptr ? env->GetIntArrayElements(tiles, nullptr) : nullptr;
     renderer.stageControls(env, places, count, left, top, right, bottom);
@@ -535,41 +535,41 @@ Java_com_orion_emu_widget_XServerView_nativeUpdateControls(JNIEnv *env, jobject 
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeShowControls(JNIEnv *env, jobject thiz, jboolean shown) {
+Java_com_osiris_emu_widget_XServerView_nativeShowControls(JNIEnv *env, jobject thiz, jboolean shown) {
     renderer.showControls(shown);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeNudgeControls(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeNudgeControls(JNIEnv *env, jobject thiz) {
     renderer.nudgeControls();
 }
 
 // A made-up game that presents at [fps] (0 stops it), for trying frame generation without one. Debug builds only call this.
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetTestSource(JNIEnv *env, jobject thiz, jint fps, jint pattern) {
+Java_com_osiris_emu_widget_XServerView_nativeSetTestSource(JNIEnv *env, jobject thiz, jint fps, jint pattern) {
     renderer.setTestSource(fps, pattern);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetTestLoad(JNIEnv *env, jobject thiz, jint gpuLoad, jint cpuThreads, jint cpuPercent) {
+Java_com_osiris_emu_widget_XServerView_nativeSetTestLoad(JNIEnv *env, jobject thiz, jint gpuLoad, jint cpuThreads, jint cpuPercent) {
     renderer.setTestLoad(gpuLoad, cpuThreads, cpuPercent);
 }
 
 // The screen's refresh rate changed (the system or the app moved it): frame generation reads it for how many frames the screen can show.
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetRefreshRate(JNIEnv *env, jobject thiz, jfloat hertz) {
+Java_com_osiris_emu_widget_XServerView_nativeSetRefreshRate(JNIEnv *env, jobject thiz, jfloat hertz) {
     if (hertz >= 20.0f) xserver.refreshRate = hertz;
 }
 
 // The in-game menu is up (true) or gone: while it is, no frames are generated. Safe from any thread.
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetFrameGenPaused(JNIEnv *env, jobject thiz, jboolean paused) {
+Java_com_osiris_emu_widget_XServerView_nativeSetFrameGenPaused(JNIEnv *env, jobject thiz, jboolean paused) {
     renderer.fgPaused = paused;
 }
 
 // Frame generation: on or off, how many frames to show per game frame, and which engine. Safe from any thread.
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetFrameGen(JNIEnv *env, jobject thiz, jboolean enabled, jint mode, jint multiplier, jint target, jboolean quality, jint cost, jboolean force) {
+Java_com_osiris_emu_widget_XServerView_nativeSetFrameGen(JNIEnv *env, jobject thiz, jboolean enabled, jint mode, jint multiplier, jint target, jboolean quality, jint cost, jboolean force) {
     renderer.fgMode = mode;
     renderer.fgMultiplier = multiplier;
     renderer.fgTarget = target;
@@ -583,7 +583,7 @@ Java_com_orion_emu_widget_XServerView_nativeSetFrameGen(JNIEnv *env, jobject thi
 
 // {state (0 off, 1 on but not generating, 2 generating, 3 not available), frames shown per game frame, the game's frame rate, the frame rate shown, GPU ms per generated frame, the engine's cost tier}
 extern "C" JNIEXPORT jfloatArray JNICALL
-Java_com_orion_emu_widget_XServerView_nativeFrameGenStats(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeFrameGenStats(JNIEnv *env, jobject thiz) {
     float values[6] = { (float) renderer.fgState.load(), renderer.fgStatMultiplier.load(), renderer.fgStatGameFps.load(), renderer.fgStatShownFps.load(), renderer.fgStatMs.load(), renderer.fgStatTier.load() };
     jfloatArray result = env->NewFloatArray(6);
     env->SetFloatArrayRegion(result, 0, 6, values);
@@ -591,12 +591,12 @@ Java_com_orion_emu_widget_XServerView_nativeFrameGenStats(JNIEnv *env, jobject t
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_orion_emu_widget_XServerView_nativeFrameGenReason(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeFrameGenReason(JNIEnv *env, jobject thiz) {
     return env->NewStringUTF(renderer.frameGenReason().c_str());
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetUnviewableWMClass(JNIEnv *env, jobject thiz, jstring unviewableWMName) {
+Java_com_osiris_emu_widget_XServerView_nativeSetUnviewableWMClass(JNIEnv *env, jobject thiz, jstring unviewableWMName) {
     const char *chars = env->GetStringUTFChars(unviewableWMName, nullptr);
     std::string str(chars);
     env->ReleaseStringUTFChars(unviewableWMName, chars);
@@ -604,7 +604,7 @@ Java_com_orion_emu_widget_XServerView_nativeSetUnviewableWMClass(JNIEnv *env, jo
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetWindowClassName(JNIEnv *env, jobject thiz, jint id, jstring className) {
+Java_com_osiris_emu_widget_XServerView_nativeSetWindowClassName(JNIEnv *env, jobject thiz, jint id, jstring className) {
     auto window = windowManager.getWindow(id);
     if (!window) 
         return;
@@ -616,39 +616,39 @@ Java_com_orion_emu_widget_XServerView_nativeSetWindowClassName(JNIEnv *env, jobj
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeCreateSurface(JNIEnv *env, jobject thiz, jobject surface) {
+Java_com_osiris_emu_widget_XServerView_nativeCreateSurface(JNIEnv *env, jobject thiz, jobject surface) {
     ANativeWindow *window = ANativeWindow_fromSurface(env, surface);
     renderer.createSurface(window);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeDestroySurface(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeDestroySurface(JNIEnv *env, jobject thiz) {
     renderer.destroySurface();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeChangeSurface(JNIEnv *env, jobject thiz, jint width, jint height) {
+Java_com_osiris_emu_widget_XServerView_nativeChangeSurface(JNIEnv *env, jobject thiz, jint width, jint height) {
     renderer.changeSurface(width, height);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativePause(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativePause(JNIEnv *env, jobject thiz) {
     renderer.pause();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeResume(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeResume(JNIEnv *env, jobject thiz) {
     renderer.resume();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeStop(JNIEnv *env, jobject thiz) {
+Java_com_osiris_emu_widget_XServerView_nativeStop(JNIEnv *env, jobject thiz) {
     renderer.stop();
     windowManager.clear();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeAddDirectContent(JNIEnv *env, jobject thiz, jint windowId, jobject drawableObj, jboolean rgbaHoldsBgr) {
+Java_com_osiris_emu_widget_XServerView_nativeAddDirectContent(JNIEnv *env, jobject thiz, jint windowId, jobject drawableObj, jboolean rgbaHoldsBgr) {
     auto window = windowManager.getWindow(windowId);
     if (!window)
         return;
@@ -697,7 +697,7 @@ Java_com_orion_emu_widget_XServerView_nativeAddDirectContent(JNIEnv *env, jobjec
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeUpdateDirectContent(JNIEnv *env, jclass obj, jint windowId, jint drawableId) {
+Java_com_osiris_emu_widget_XServerView_nativeUpdateDirectContent(JNIEnv *env, jclass obj, jint windowId, jint drawableId) {
     auto window = windowManager.getWindow(windowId);
     if (!window)
         return;
@@ -730,7 +730,7 @@ Java_com_orion_emu_widget_XServerView_nativeUpdateDirectContent(JNIEnv *env, jcl
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeRemoveDirectContent(JNIEnv *env, jclass obj, jint windowId, jint drawableId) {
+Java_com_osiris_emu_widget_XServerView_nativeRemoveDirectContent(JNIEnv *env, jclass obj, jint windowId, jint drawableId) {
     auto window = windowManager.getWindow(windowId);
     if (!window)
         return;
@@ -756,7 +756,7 @@ Java_com_orion_emu_widget_XServerView_nativeRemoveDirectContent(JNIEnv *env, jcl
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeSetCompositeRedirected(JNIEnv *env, jclass obj, jint windowId, jboolean redirected) {
+Java_com_osiris_emu_widget_XServerView_nativeSetCompositeRedirected(JNIEnv *env, jclass obj, jint windowId, jboolean redirected) {
     auto window = windowManager.getWindow(windowId);
     if (!window) 
         return;
@@ -765,7 +765,7 @@ Java_com_orion_emu_widget_XServerView_nativeSetCompositeRedirected(JNIEnv *env, 
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_orion_emu_widget_XServerView_nativeCompositeRedirect(JNIEnv *env, jclass obj, jint srcDrawableId, jint dstDrawableId, jshort dstX, jshort dstY) {
+Java_com_osiris_emu_widget_XServerView_nativeCompositeRedirect(JNIEnv *env, jclass obj, jint srcDrawableId, jint dstDrawableId, jshort dstX, jshort dstY) {
     auto srcWindow = windowManager.getWindow(srcDrawableId);
     if (!srcWindow) 
         return;
