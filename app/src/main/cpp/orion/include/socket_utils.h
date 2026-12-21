@@ -1,5 +1,5 @@
-#ifndef ORION_SOCKET_UTILS_H
-#define ORION_SOCKET_UTILS_H
+#ifndef OSIRIS_SOCKET_UTILS_H
+#define OSIRIS_SOCKET_UTILS_H
 
 #include <sys/socket.h>
 

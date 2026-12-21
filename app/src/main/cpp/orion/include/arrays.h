@@ -1,5 +1,5 @@
-#ifndef ORION_ARRAYS_H
-#define ORION_ARRAYS_H
+#ifndef OSIRIS_ARRAYS_H
+#define OSIRIS_ARRAYS_H
 
 #include <malloc.h>
 #include <stdbool.h>

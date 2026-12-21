@@ -1,5 +1,5 @@
-#ifndef ORION_STRING_UTILS_H
-#define ORION_STRING_UTILS_H
+#ifndef OSIRIS_STRING_UTILS_H
+#define OSIRIS_STRING_UTILS_H
 
 #include <ctype.h>
 #include <stdarg.h>
